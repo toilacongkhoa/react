@@ -23,3 +23,7 @@ npm run dev
 ## Project 2: Tic-Tac-Toe
 
 ![Completed Tic-Tac-Toe project](./project-images/project-2-tic-tac-toe.png)
+
+## Project 3: Investment Calculator
+
+![Completed Investment Calculator project](./project-images/project-3-investment-calculator.png)
