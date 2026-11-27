@@ -4,6 +4,16 @@
 - The `react-dom` package renders React components in the browser.
 - Start component names with an uppercase letter so JSX recognizes them as components. Match the filename to its main component, as in `App.jsx` and `Header.jsx`. Import `Header` and render it as `<Header />`.
 
+### Strict Mode
+
+- Wrap the part of the app you want to check with `<StrictMode>`. In development, React calls component functions an extra time to help find impure rendering. This check runs only in development.
+
+```jsx
+<StrictMode>
+  <App />
+</StrictMode>
+```
+
 ## Props
 
 - Pass props to a component through JSX attributes, as in `<Card name="Alex" />`. React supplies them in a props object.
