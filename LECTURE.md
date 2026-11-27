@@ -1,7 +1,3 @@
-# React Lecture Notes
-
-Notes from building the Investment Calculator while learning React.
-
 ## React Basics
 
 - A library provides reusable code. The `react` package provides React's component APIs and hooks such as `useState()`. JSX is the syntax used to describe the UI.
@@ -27,6 +23,11 @@ function Card(props) {
 }
 ```
 
+### Input Events
+
+- Pass a handler to an input's `onChange` prop. React calls it as the user edits the field.
+- React passes a React event object that wraps the browser event. `event.target` is the element where the event originated. For an input, `event.target.value` is its current value as a string, even with `type="number"`.
+
 ## State with useState
 
 - `useState()` preserves a value across renders. It returns the current value and a setter.
@@ -39,17 +40,80 @@ const [value, setValue] = useState(initialValue)
 - Call `setValue(nextValue)` to request a render with the new value. The current render still sees its existing state value.
 - When the next value depends on the previous one, pass an updater function. React supplies the pending state to the updater.
 
-## Input Events
+## JavaScript Basics
 
-- Pass a handler to an input's `onChange` prop. React calls it as the user edits the field.
-- React passes a React event object that wraps the browser event. `event.target` is the element where the event originated. For an input, `event.target.value` is its current value as a string, even with `type="number"`.
-
-## JavaScript Number Conversion
+### Number Conversion
 
 - When one operand of binary `+` is a string and the other is a number, JavaScript concatenates them. For example, `'10' + 5` returns `'105'`.
 - Unary `+` converts a value to a number. For example, `+'10'` returns `10`, `+''` returns `0`, and `+'abc'` returns `NaN`.
+
+### Template Literals
+
+- Use backticks to create a template literal and `${...}` to insert an expression. In JSX, this can build a class name based on a condition.
 
 ## Lists and Keys
 
 - `map()` calls a function for each element of an array and returns a new array of the same length containing the returned values. The method itself leaves the original array unchanged.
 - When rendering a list with `map()`, give each JSX element a stable `key` that is unique among its siblings. React uses keys to match items across renders.
+
+## Styling in React
+
+### Inline Styles and Class Names
+
+- Use the `style` prop to apply inline styles. Pass a JavaScript object and write property names in camelCase, as in `<p style={{ color: 'red', textAlign: 'left' }}>Text</p>`.
+- Use `className` to apply CSS classes. A template literal can add a class when a condition is true.
+
+```jsx
+<label className={`label ${emailNotValid ? 'invalid' : ''}`}>Email</label>
+```
+
+### CSS Modules
+
+- Import a `.module.css` file as an object and use the generated class name in `className`. CSS Modules scope class names locally. A class selector matches elements with that class. Descendant selectors and inherited properties can also affect child elements.
+
+```jsx
+import styles from './Header.module.css'
+
+<p className={styles.paragraph}>Some text</p>
+```
+
+### Styled Components
+
+- `styled.h1` creates a React component that renders an `<h1>` with the specified CSS. It forwards normal DOM props such as `id` to the underlying element.
+
+```jsx
+const Title = styled.h1`
+  color: red;
+`
+
+<Title id="page-title">Hello</Title>
+```
+
+- In nested selectors, `&` refers to the styled component's selector. Use `& img` to style descendant images, like `.abc123 img` in regular CSS.
+- `:hover` matches an element under the pointer. `:active` matches an element while it is being activated, such as while the mouse button is held down. Use `.button:hover` in regular CSS and `&:hover` inside a styled component.
+
+```jsx
+const StyledHeader = styled.header`
+  & img {
+    width: 4rem;
+  }
+
+  &:hover {
+    background-color: gold;
+  }
+`
+```
+
+- Prefix a styling-only prop with `$` to make it a transient prop. styled-components can read it in the CSS without forwarding it to the DOM.
+
+```jsx
+const Input = styled.input`
+  color: ${({ $invalid }) => ($invalid ? 'red' : 'black')};
+`
+
+<Input $invalid={emailNotValid} />
+```
+
+### Tailwind CSS
+
+- Apply styles with utility classes in `className`. For example, `className="flex items-center"` creates a flex container and centers its items along the cross axis.

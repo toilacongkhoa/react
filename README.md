@@ -27,3 +27,7 @@ npm run dev
 ## Project 3: Investment Calculator
 
 ![Completed Investment Calculator project](./project-images/project-3-investment-calculator.png)
+
+## Project 4: ReactArt
+
+![Completed ReactArt project](./project-images/project-4-reactart.png)
