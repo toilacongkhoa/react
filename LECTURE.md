@@ -4,6 +4,10 @@
 - The `react-dom` package renders React components in the browser.
 - Start component names with an uppercase letter so JSX recognizes them as components. Match the filename to its main component, as in `App.jsx` and `Header.jsx`. Import `Header` and render it as `<Header />`.
 
+### Fragments
+
+- Use `<Fragment>...</Fragment>` or `<>...</>` to group JSX elements without adding a DOM element.
+
 ### Strict Mode
 
 - Wrap the part of the app you want to check with `<StrictMode>`. In development, React calls component functions an extra time to help find impure rendering. This check runs only in development.
@@ -50,6 +54,37 @@ const [value, setValue] = useState(initialValue)
 - Call `setValue(nextValue)` to request a render with the new value. The current render still sees its existing state value.
 - When the next value depends on the previous one, pass an updater function. React supplies the pending state to the updater.
 
+## Refs
+
+### useRef
+
+- `useRef()` gives each component instance a ref that persists across renders. Changing `ref.current` does not trigger a render, so use state for values that should update the UI.
+- Pass a ref to a DOM element to access it after React mounts it. For an input, read its text through `ref.current.value`.
+
+```jsx
+const playerName = useRef(null)
+
+// In the returned JSX
+<input ref={playerName} type="text" />
+
+// In an event handler
+const name = playerName.current.value
+```
+
+### useImperativeHandle
+
+- Use `useImperativeHandle()` to expose specific methods through a ref. The parent calls `ref.current.open()`. The component uses a separate internal ref to access the actual dialog element.
+
+```jsx
+const dialog = useRef(null)
+
+useImperativeHandle(ref, () => ({
+  open() {
+    dialog.current.showModal()
+  },
+}))
+```
+
 ## JavaScript Basics
 
 ### Number Conversion
@@ -60,6 +95,10 @@ const [value, setValue] = useState(initialValue)
 ### Template Literals
 
 - Use backticks to create a template literal and `${...}` to insert an expression. In JSX, this can build a class name based on a condition.
+
+### Nullish Coalescing
+
+- `a ?? b` returns `b` when `a` is `null` or `undefined`. Otherwise, it returns `a`.
 
 ## Lists and Keys
 
@@ -127,3 +166,19 @@ const Input = styled.input`
 ### Tailwind CSS
 
 - Apply styles with utility classes in `className`. For example, `className="flex items-center"` creates a flex container and centers its items along the cross axis.
+
+## Dialogs and Portals
+
+- Put a submit button inside `<form method="dialog">` to close the enclosing `<dialog>` when the form is submitted.
+- Import `createPortal` from `react-dom`. Its first argument is the JSX to render and its second is the target DOM node. A portal changes the DOM location while keeping the JSX in the same React tree.
+
+```jsx
+return createPortal(
+  <dialog ref={dialog} className="result-modal">
+    <form method="dialog">
+      <button>Close</button>
+    </form>
+  </dialog>,
+  document.getElementById('modal')
+)
+```

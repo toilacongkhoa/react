@@ -31,3 +31,8 @@ npm run dev
 ## Project 4: ReactArt
 
 ![Completed ReactArt project](./project-images/project-4-reactart.png)
+
+## Project 5: The Almost Final Countdown
+
+![Completed The Almost Final Countdown project](./project-images/project-5-the-almost-final-countdown.png)
+
