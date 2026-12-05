@@ -37,6 +37,9 @@ function Card(props) {
 }
 ```
 
+- A JSX prop written without a value is `true`. For example, `<Button disabled>Save</Button>` is equivalent to `<Button disabled={true}>Save</Button>`.
+- React passes the content between a component's opening and closing tags through the `children` prop. In `<Button>Save</Button>`, `children` is the string `'Save'`.
+
 ### Input Events
 
 - Pass a handler to an input's `onChange` prop. React calls it as the user edits the field.
@@ -99,6 +102,17 @@ useImperativeHandle(ref, () => ({
 ### Nullish Coalescing
 
 - `a ?? b` returns `b` when `a` is `null` or `undefined`. Otherwise, it returns `a`.
+
+### Rest and Spread
+
+- Use rest syntax in destructuring to collect the remaining items into an array or the remaining properties into an object.
+- Use spread syntax in an object literal to copy properties into a new object. Properties written later override earlier ones.
+
+```js
+const user = { name: 'An', age: 20 }
+const { name, ...details } = user // details is { age: 20 }
+const updated = { ...user, age: 21 } // { name: 'An', age: 21 }
+```
 
 ## Lists and Keys
 

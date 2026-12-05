@@ -36,3 +36,6 @@ npm run dev
 
 ![Completed The Almost Final Countdown project](./project-images/project-5-the-almost-final-countdown.png)
 
+## Project 6: React Project Manager
+
+![React Project Manager project](./project-images/project-6-react-project-manager.png)
